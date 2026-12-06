@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#070b1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>算术超能战 · Web</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 首页 -->
+  <section id="screen-home" class="screen active">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-main">算术超能战</span>
+        <span class="brand-sub">MATH ULTRA BATTLE</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-gallery" class="icon-btn" type="button">图鉴</button>
+        <button id="btn-settings" class="icon-btn" type="button">设置</button>
+      </div>
+    </header>
+
+    <div class="home-scroll">
+      <div class="currency-row">
+        <span class="chip coin-chip"><i></i><b id="home-coins">0</b> 金币</span>
+        <span class="chip star-chip"><i></i><b id="home-stars">0</b>/27 星</span>
+      </div>
+
+      <section class="hero-stage" id="hero-stage">
+        <button class="hero-arrow" id="hero-prev" type="button" aria-label="上一位英雄">‹</button>
+        <div class="hero-figure">
+          <div class="hero-aura"></div>
+          <img id="home-hero-img" alt="" draggable="false">
+        </div>
+        <button class="hero-arrow" id="hero-next" type="button" aria-label="下一位英雄">›</button>
+      </section>
+
+      <div class="hero-caption">
+        <div class="hero-name" id="home-hero-name">赛罗奥特曼</div>
+        <div class="hero-perk" id="home-hero-perk">必杀槽 +25%</div>
+      </div>
+      <div class="hero-dots" id="hero-dots"></div>
+
+      <div class="section-label">选择模式</div>
+      <div class="mode-grid" id="mode-grid"></div>
+
+      <div class="section-label">难度</div>
+      <div class="difficulty-tabs" id="difficulty-tabs"></div>
+
+      <button class="primary-btn" id="btn-start" type="button">出 击</button>
+      <p class="home-tip">竖屏触屏操作 · 答对出招 · 完美暴击 · 必杀光线</p>
+    </div>
+  </section>
+
+  <!-- 关卡选择 -->
+  <section id="screen-stages" class="screen">
+    <header class="subbar">
+      <button class="icon-btn back-btn" id="stages-back" type="button">‹ 返回</button>
+      <div class="subbar-title" id="stages-title">闯关</div>
+      <div class="chip coin-chip small"><i></i><b id="stages-coins">0</b></div>
+    </header>
+    <div class="stages-scroll">
+      <div class="stages-banner" id="stages-banner"></div>
+      <div class="stage-list" id="stage-list"></div>
+      <button class="primary-btn" id="stages-start" type="button">开始挑战</button>
+    </div>
+  </section>
+
+  <!-- 战斗 -->
+  <section id="screen-battle" class="screen battle-screen">
+    <header class="battle-top">
+      <button class="icon-btn battle-back" id="battle-pause" type="button">Ⅱ</button>
+      <div class="battle-title">
+        <b id="battle-stage-name">街区警报</b>
+        <span id="battle-monster-name">巴尔坦星人</span>
+      </div>
+      <div class="battle-clock" id="battle-clock">--</div>
+    </header>
+
+    <div class="battle-hud">
+      <div class="hp-line hero-line">
+        <span class="hp-label" id="hero-hp-label">♥♥♥♥♥</span>
+        <span class="score-mini" id="battle-score">0</span>
+      </div>
+      <div class="hp-line monster-line">
+        <span class="hp-label" id="monster-hp-label">HP 4/4</span>
+        <span class="combo-mini" id="battle-combo"></span>
+      </div>
+    </div>
+
+    <div class="arena" id="arena">
+      <div class="fighter hero-fighter">
+        <div class="fight-hpbar"><i id="hero-hp-fill"></i></div>
+        <img id="battle-hero-img" alt="" draggable="false">
+        <div class="fighter-tag" id="battle-hero-tag"></div>
+      </div>
+      <div class="fighter monster-fighter">
+        <div class="fight-hpbar monster"><i id="monster-hp-fill"></i></div>
+        <img id="battle-monster-img" alt="" draggable="false">
+        <div class="fighter-tag" id="battle-monster-tag"></div>
+      </div>
+      <div class="popup-layer" id="popup-layer"></div>
+    </div>
+
+    <div class="gauge-wrap" id="gauge-wrap">
+      <div class="gauge-track"><i id="gauge-fill"></i></div>
+      <span class="gauge-label" id="gauge-label">必杀 0/20</span>
+    </div>
+
+    <div class="question-panel" id="question-panel">
+      <div class="q-meta">
+        <span id="q-progress">第 1 题</span>
+        <span id="q-timer">8.0s</span>
+      </div>
+      <div class="q-text" id="q-text">3 + 5 = ?</div>
+      <div class="options" id="options"></div>
+      <div class="battle-actions">
+        <button class="action-btn hint-btn" id="btn-hint" type="button">提示</button>
+        <button class="action-btn ultimate-btn" id="btn-ultimate" type="button">必杀</button>
+      </div>
+    </div>
+
+    <div class="qte-overlay" id="qte-overlay" hidden>
+      <div class="qte-card" id="qte-card"></div>
+    </div>
+
+    <div class="battle-notice" id="battle-notice"></div>
+  </section>
+
+  <!-- 图鉴 -->
+  <section id="screen-gallery" class="screen">
+    <header class="subbar">
+      <button class="icon-btn back-btn" id="gallery-back" type="button">‹ 返回</button>
+      <div class="subbar-title">收藏图鉴</div>
+      <div class="chip star-chip small"><i></i><b id="gallery-count">0</b>/29</div>
+    </header>
+    <div class="tabs" id="gallery-tabs">
+      <button class="tab active" data-tab="heroes" type="button">英雄</button>
+      <button class="tab" data-tab="monsters" type="button">怪兽</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+    <div class="gallery-detail" id="gallery-detail"></div>
+  </section>
+
+  <!-- 设置 -->
+  <section id="screen-settings" class="screen">
+    <header class="subbar">
+      <button class="icon-btn back-btn" id="settings-back" type="button">‹ 返回</button>
+      <div class="subbar-title">设置</div>
+      <div></div>
+    </header>
+    <div class="settings-list" id="settings-list"></div>
+    <div class="settings-note">
+      <p>本页面是《算术超能战》的网页版本，使用固件原版的高清 512px 素材。</p>
+      <p>进度保存在浏览器本地，不会影响 AI Passport 设备上的存档。</p>
+    </div>
+  </section>
+
+  <!-- 通用弹层 -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-card" id="overlay-card"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="rotate-hint" id="rotate-hint">
+    <div class="rotate-icon">▯</div>
+    <p>请将手机竖屏使用</p>
+  </div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/save.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/ui-core.js"></script>
+<script src="js/ui-battle.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
