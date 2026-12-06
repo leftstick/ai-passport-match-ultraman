@@ -10,7 +10,17 @@
     MG.UI.frame(dt);
   }
 
+  function syncViewportHeight() {
+    var viewport = window.visualViewport;
+    var height = viewport ? viewport.height : window.innerHeight;
+    document.documentElement.style.setProperty('--app-height', Math.round(height) + 'px');
+  }
+
   function start() {
+    syncViewportHeight();
+    window.addEventListener('resize', syncViewportHeight);
+    window.addEventListener('orientationchange', syncViewportHeight);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', syncViewportHeight);
     MG.UI.init();
     requestAnimationFrame(frame);
   }
