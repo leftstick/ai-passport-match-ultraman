@@ -362,17 +362,33 @@ MG.UI = (function () {
   };
 
   UI.preloadHero = function (index) {
-    MG.HERO_POSES.forEach(function (pose) {
+    var early = ['idle', 'fight', 'victory'];
+    early.forEach(function (pose) {
       var img = new Image();
       img.src = MG.heroSprite(index, pose);
     });
+    setTimeout(function () {
+      MG.HERO_POSES.forEach(function (pose) {
+        if (early.indexOf(pose) !== -1) return;
+        var img = new Image();
+        img.src = MG.heroSprite(index, pose);
+      });
+    }, 2000);
   };
 
   UI.preloadMonster = function (index) {
-    MG.MONSTER_POSES.forEach(function (pose) {
+    var early = ['idle', 'attack', 'hurt'];
+    early.forEach(function (pose) {
       var img = new Image();
       img.src = MG.monsterSprite(index, pose);
     });
+    setTimeout(function () {
+      MG.MONSTER_POSES.forEach(function (pose) {
+        if (early.indexOf(pose) !== -1) return;
+        var img = new Image();
+        img.src = MG.monsterSprite(index, pose);
+      });
+    }, 2000);
   };
 
   UI.init = function () {
